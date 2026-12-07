@@ -69,12 +69,12 @@ function render(){
     const b=document.createElement('button');
     b.className='chip'+(c.id===current.id?' on':'')+(c.ready?'':' lock');
     b.textContent=c.num.replace('الفصل ','')+' · '+c.title+(c.ready?'':' (قريبا)');
-    b.onclick=()=>{ if(!c.ready){alert('الفصل ده بيتجهز دلوقتي');return;} current=c; render(); };
+    b.onclick=()=>{ if(!c.ready){return;} current=c; render(); };
     chips.appendChild(b);
   });
   if(current.ready){
     v.src=current.id+'.mp4'; v.poster=current.id+'.png'; v.load();
-    metaEl.innerHTML='<span>⏱ '+fmt(current.duration)+'</span><span>'+current.sections.length+' جزء</span><span>'+current.num+'</span>';
+    metaEl.innerHTML='<span>⏱ '+fmt(current.duration)+'</span><span>'+current.sections.length+' جزء</span><a href="sum-'+current.id+'.html" style="color:#c95f5b;font-weight:800;text-decoration:none;border:2px solid #c95f5b;border-radius:8px;padding:2px 10px">الشرح المختصر</a>';
   } else { v.removeAttribute('src'); metaEl.innerHTML='<span>الفصل ده بيتجهز</span>'; }
   secsEl.innerHTML='';
   current.sections.forEach((s,i)=>{
